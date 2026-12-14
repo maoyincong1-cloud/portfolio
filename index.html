@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+  /* ========== 0. 変数・基本 ========== */
   :root{
     --bg:#FAF7F2; --ink:#1F2A37; --blue:#274C77; --coral:#E07A5F;
     --gray:#6B7280; --line:#DDD6CC; --pale:#FBEDE7;
@@ -16,10 +17,10 @@
   html{scroll-behavior:smooth;scroll-padding-top:64px}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px}
-  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
   a{color:var(--blue)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
 
-  /* ナビ */
+  /* ========== 1. ナビ ========== */
   nav{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.94);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:10px;padding-bottom:10px}
@@ -27,52 +28,35 @@
   nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
   nav a:hover{color:var(--coral)}
 
-  /* ヒーロー */
+  /* ========== 2. ヒーロー ========== */
   .hero{padding:44px 0 36px}
   .hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
   @media(min-width:720px){.hero-grid{grid-template-columns:340px 1fr;gap:48px}}
-  .hero-tags{margin:0 0 16px}
-  .hero-tags li{border-color:var(--coral);color:var(--coral);font-weight:700;font-size:13px;letter-spacing:.05em}
-  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
-    background:#1F2A37;box-shadow:0 8px 24px rgba(31,42,55,.18);margin:0 0 20px}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:#fff;font-weight:700;letter-spacing:.1em}
-  .group{margin:26px 0 8px;font-size:16px;color:var(--blue)}
-  .group small{color:var(--gray);font-weight:400;font-size:13px;margin-left:8px}
-  .works-grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:0}
-  @media(min-width:720px){.works-grid{grid-template-columns:repeat(3,1fr)}}
-  .works-grid li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--coral);
-    border-radius:12px;padding:14px 16px}
-  .works-grid li:nth-child(3n+2){border-top-color:var(--blue)}
-  .works-grid.one{grid-template-columns:1fr}
-  .thumb{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;margin:0 0 10px;
-    background:linear-gradient(135deg,var(--blue),#5b7fa8);display:flex;align-items:center;justify-content:center;
-    color:rgba(255,255,255,.85);font-weight:900;font-size:22px;letter-spacing:.08em}
-  .thumb::before{content:attr(data-t)}
-  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .thumb.wide,.works-grid.one .thumb{max-width:420px}
-  .works-grid li:nth-child(3n+2) .thumb{background:linear-gradient(135deg,var(--coral),#eba08c)}
-  .works-grid b{display:block;line-height:1.5}
-  .works-grid span{color:var(--gray);font-size:13px;line-height:1.6;display:block;margin-top:4px}
+  .portrait{width:100%;max-width:340px;height:auto;aspect-ratio:848/1264;object-fit:cover;background:var(--pale);border-radius:18px;
+    box-shadow:0 10px 30px rgba(31,42,55,.18);justify-self:center;display:block}
   .eyebrow{color:var(--coral);font-weight:700;letter-spacing:.15em;font-size:13px;margin:0 0 8px}
   h1{font-size:clamp(36px,7vw,56px);line-height:1.2;margin:0 0 12px;color:var(--blue);font-weight:900}
   .tagline{font-size:clamp(18px,3.4vw,23px);font-weight:700;margin:0 0 16px}
   .lead{color:var(--gray);margin:0 0 20px}
-  .portrait{width:100%;max-width:340px;height:auto;aspect-ratio:848/1264;object-fit:cover;background:var(--pale);border-radius:18px;
-    box-shadow:0 10px 30px rgba(31,42,55,.18);justify-self:center;display:block}
+  .hero-tags{margin:0 0 16px}
+  .hero-tags li{border-color:var(--coral);color:var(--coral);font-weight:700;font-size:13px;letter-spacing:.05em}
   .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;
     padding:10px 22px;border-radius:999px;font-weight:700;margin:0 8px 8px 0}
   .btn:hover{background:#1c3a5c}
   .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
   .btn.ghost:hover{background:var(--blue);color:#fff}
 
-  /* セクション */
+  /* ========== 3. セクション共通 ========== */
   section{padding:38px 0;border-top:1px solid var(--line)}
   h2{font-size:24px;margin:0 0 6px;color:var(--blue)}
   h2::before{content:"";display:inline-block;width:6px;height:1em;background:var(--coral);
     margin-right:10px;vertical-align:-.12em;border-radius:3px}
   .sub{color:var(--gray);font-size:14px;margin:0 0 18px}
+  .group{margin:26px 0 8px;font-size:16px;color:var(--blue)}
+  .group small{color:var(--gray);font-weight:400;font-size:13px;margin-left:8px}
+
+  /* ========== 4. 部品 ========== */
+  /* カード */
   .cards{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:720px){.cards.c2{grid-template-columns:repeat(2,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
@@ -80,10 +64,20 @@
   .card p{margin:0;color:var(--gray);font-size:15px;line-height:1.7}
   .card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);
     background:var(--pale);border-radius:999px;padding:0 10px;margin-bottom:8px}
+  /* 引用 */
   .quote{background:var(--pale);border-radius:14px;padding:22px 24px;font-weight:700;font-size:18px;margin:0 0 20px}
   .quote small{display:block;color:var(--gray);font-weight:400;font-size:14px;margin-top:6px}
+  /* チップ */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+  .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:14px}
+  /* 縦のリスト（これから・そのほか・Links・更新） */
+  ul.list{list-style:none;padding:0;margin:0}
+  ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
+  ul.list li:last-child{border-bottom:0}
+  ul.list .note{display:block;color:var(--gray);font-size:14px;line-height:1.7}
+  ul.list time{color:var(--gray);font-size:13px;margin-right:10px}
 
-  /* 経歴 */
+  /* ========== 5. 経歴 ========== */
   .timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
   .timeline li{position:relative;padding:0 0 18px 16px}
   .timeline li::before{content:"";position:absolute;left:-26px;top:9px;width:10px;height:10px;
@@ -91,18 +85,44 @@
   .timeline b{display:block;color:var(--blue)}
   .timeline span{color:var(--gray);font-size:15px}
 
-  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-  .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:14px}
+  /* ========== 6. 取り組み（MV動画） ========== */
+  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+    background:#1F2A37;box-shadow:0 8px 24px rgba(31,42,55,.18);margin:0 0 20px}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;letter-spacing:.1em}
+  .video-note{margin:0 0 22px;color:var(--gray);font-size:15px}
 
-  ul.list{list-style:none;padding:0;margin:0}
-  ul.list li{padding:12px 0;border-bottom:1px solid var(--line)}
-  ul.list li:last-child{border-bottom:0}
-  ul.list .note{display:block;color:var(--gray);font-size:14px;line-height:1.7}
-  ul.list time{color:var(--gray);font-size:13px;margin-right:10px}
-
+  /* ========== 7. 好きなもの（作品カード） ========== */
+  .works-grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:0}
+  @media(min-width:720px){.works-grid{grid-template-columns:repeat(3,1fr)}}
+  .works-grid.one{grid-template-columns:1fr}
+  .works-grid li{background:#fff;border:1px solid var(--line);border-top:4px solid var(--coral);
+    border-radius:12px;padding:14px 16px}
+  .works-grid li:nth-child(3n+2){border-top-color:var(--blue)}
+  .works-grid b{display:block;line-height:1.5}
+  .works-grid span{color:var(--gray);font-size:13px;line-height:1.6;display:block;margin-top:4px}
   a.official{display:inline-block;font-size:13px;font-weight:500;margin:4px 8px 0 0;padding:0 12px;border:1px solid var(--blue);border-radius:999px;text-decoration:none}
   a.official:hover{background:var(--blue);color:#fff}
+
+  /* ========== 8. フッター ========== */
   footer{padding:28px 0 48px;color:var(--gray);font-size:13px;border-top:1px solid var(--line)}
+
+  /* ========== 9. 動き・図解 ========== */
+  nav a.active{color:var(--coral);font-weight:700;box-shadow:0 2px 0 var(--coral)}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease,box-shadow .2s}
+  .js .reveal.in{opacity:1;transform:none}
+  .card,.works-grid li{transition:transform .2s ease,box-shadow .2s ease}
+  .js .reveal.in.card:hover,.js .reveal.in.works-grid li:hover,.card:hover,.works-grid li:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(31,42,55,.10)}
+  .resonance{display:grid;gap:20px;align-items:center;margin:0 0 20px}
+  @media(min-width:720px){.resonance{grid-template-columns:1.1fr 1fr}}
+  .resonance .quote{margin:0}
+  .resonance svg{width:100%;height:auto;display:block}
+  .resonance .t{font-family:inherit;font-weight:900;font-size:19px}
+  .resonance .s{font-family:inherit;font-size:11px;fill:var(--gray)}
+  .ripple{transform-origin:210px 120px;animation:rip 3s ease-out infinite}
+  @keyframes rip{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.works-grid li:hover{transform:none}.ripple{animation:none}}
 </style>
 </head>
 <body>
@@ -164,7 +184,7 @@
     <p class="sub">制作と研究。新しいものができたら、ここに追加していきます。</p>
     <h3 class="group">MV「蒼の残響」<small>AIで制作したミュージックビデオ</small></h3>
     <div class="video" id="mv"><div class="soon">公開準備中</div></div>
-    <p class="text" style="margin:0 0 22px;color:var(--gray);font-size:15px">物語、映像、音楽の流れと、感情の移り変わりを大切にしました。</p>
+    <p class="video-note">物語、映像、音楽の流れと、感情の移り変わりを大切にしました。</p>
     <div class="cards c2">
       <div class="card"><span class="tag">制作</span><h3>MV「蒼の残響」</h3><p>上の動画です。AIで映像と音楽を組み立て、一つの物語として仕上げました。</p></div>
       <div class="card"><span class="tag">研究</span><h3>市場の反応からコンテンツを設計する</h3><p>「同じ情報から、なぜ異なる改善案が生まれるのか？」を問いに、ECの現場での判断のしかたを探っています。</p></div>
@@ -175,7 +195,20 @@
 
   <section id="interest">
     <h2>関心・価値観</h2>
-    <p class="quote">「理想と現実の共鳴」を探しています。<small>作品の中の理想と現実を見分け、現実の暮らしの中に、理想と重なる部分を見つけたい。</small></p>
+    <div class="resonance">
+      <p class="quote">「理想と現実の共鳴」を探しています。<small>作品の中の理想と現実を見分け、現実の暮らしの中に、理想と重なる部分を見つけたい。</small></p>
+      <svg viewBox="0 0 420 240" role="img" aria-label="左の円「理想（作品の世界）」と右の円「現実（暮らし・仕事）」が重なり、重なった部分が「共鳴」であることを示す図">
+        <circle cx="150" cy="120" r="88" fill="#E07A5F" fill-opacity=".16" stroke="#E07A5F" stroke-width="2"/>
+        <circle cx="270" cy="120" r="88" fill="#274C77" fill-opacity=".14" stroke="#274C77" stroke-width="2"/>
+        <circle class="ripple" cx="210" cy="120" r="26" fill="none" stroke="#E07A5F" stroke-width="2"/>
+        <text class="t" x="105" y="116" text-anchor="middle" fill="#E07A5F">理想</text>
+        <text class="s" x="105" y="136" text-anchor="middle">作品の世界</text>
+        <text class="t" x="315" y="116" text-anchor="middle" fill="#274C77">現実</text>
+        <text class="s" x="315" y="136" text-anchor="middle">暮らし・仕事</text>
+        <text class="t" x="210" y="118" text-anchor="middle" fill="#1F2A37" style="font-size:15px">共鳴</text>
+        <text class="s" x="210" y="134" text-anchor="middle">⇄</text>
+      </svg>
+    </div>
     <div class="cards c3">
       <div class="card"><h3>共感</h3><p>国や背景が違っても心が動く、人のつながり・成長・支え合い。</p></div>
       <div class="card"><h3>ものがたり</h3><p>アニメ、ライトノベル、音楽、MV、ビジュアルデザイン、インタラクティブアート。</p></div>
@@ -199,23 +232,23 @@
 
     <h3 class="group">ライトノベル原作のアニメ<small>これまでに観た人気作の一部です</small></h3>
     <ul class="works-grid">
-      <li><div class="thumb" data-t="銀"><img src="images/gineiden.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>銀河英雄伝説 Die Neue These</b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span></li>
-      <li><div class="thumb" data-t="SAO"><img src="images/sao.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>ソードアート・オンライン</b><a class="official" href="https://www.swordart-online.net/" target="_blank" rel="noopener">公式サイト</a><span>仮想世界と現実の境目を考えるきっかけになった作品。</span></li>
-      <li><div class="thumb" data-t="Re:0"><img src="images/rezero.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>Re:ゼロから始める異世界生活</b><a class="official" href="http://re-zero-anime.jp/tv/" target="_blank" rel="noopener">公式サイト</a><span>くり返しの中で、人が支えられ、変わっていく物語。</span></li>
-      <li><div class="thumb" data-t="無職"><img src="images/mushoku.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>無職転生 ～異世界行ったら本気だす～</b><a class="official" href="https://mushokutensei.jp/" target="_blank" rel="noopener">公式サイト</a><span>やり直しと成長、人との関係の描きかたが丁寧。</span></li>
-      <li><div class="thumb" data-t="青ブタ"><img src="images/aobuta.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>青春ブタ野郎はバニーガール先輩の夢を見ない（青春ブタ野郎シリーズ）</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span></li>
-      <li><div class="thumb" data-t="実教"><img src="images/youjitsu.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>ようこそ実力至上主義の教室へ</b><a class="official" href="http://you-zitsu.com/" target="_blank" rel="noopener">公式サイト</a><span>人の駆け引きと、評価のしくみを考えさせられる。</span></li>
-      <!-- 作品を足すときは li を1つコピー。画像は images/ に入れる -->
+      <li><b>銀河英雄伝説 Die Neue These</b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span></li>
+      <li><b>ソードアート・オンライン</b><a class="official" href="https://www.swordart-online.net/" target="_blank" rel="noopener">公式サイト</a><span>仮想世界と現実の境目を考えるきっかけになった作品。</span></li>
+      <li><b>Re:ゼロから始める異世界生活</b><a class="official" href="http://re-zero-anime.jp/tv/" target="_blank" rel="noopener">公式サイト</a><span>くり返しの中で、人が支えられ、変わっていく物語。</span></li>
+      <li><b>無職転生 ～異世界行ったら本気だす～</b><a class="official" href="https://mushokutensei.jp/" target="_blank" rel="noopener">公式サイト</a><span>やり直しと成長、人との関係の描きかたが丁寧。</span></li>
+      <li><b>青春ブタ野郎はバニーガール先輩の夢を見ない（青春ブタ野郎シリーズ）</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span></li>
+      <li><b>ようこそ実力至上主義の教室へ</b><a class="official" href="http://you-zitsu.com/" target="_blank" rel="noopener">公式サイト</a><span>人の駆け引きと、評価のしくみを考えさせられる。</span></li>
+      <!-- 作品を足すときは li を1つコピー -->
     </ul>
 
     <h3 class="group">TYPE-MOON<small>独自の世界観をもつ、優れたシナリオの系譜</small></h3>
     <ul class="works-grid one">
-      <li><div class="thumb" data-t="TYPE-MOON"><img src="images/typemoon.jpg" alt="" loading="lazy" onerror="this.remove()"></div><b>TYPE-MOON作品（空の境界・月姫・Fate など）</b><a class="official" href="https://typemoon.com/" target="_blank" rel="noopener">TYPE-MOON 公式サイト</a><a class="official" href="https://www.fate-go.jp/" target="_blank" rel="noopener">Fate/Grand Order 公式サイト</a><span>文章の力で築かれた独自の世界観が好きです。優れたシナリオが、アニメ、劇場版、そして FGO のようなゲームへと広がっていくところに、物語の力を感じます。</span></li>
+      <li><b>TYPE-MOON作品（空の境界・月姫・Fate など）</b><a class="official" href="https://typemoon.com/" target="_blank" rel="noopener">TYPE-MOON 公式サイト</a><a class="official" href="https://www.fate-go.jp/" target="_blank" rel="noopener">Fate/Grand Order 公式サイト</a><span>文章の力で築かれた独自の世界観が好きです。優れたシナリオが、アニメ、劇場版、そして FGO のようなゲームへと広がっていくところに、物語の力を感じます。</span></li>
     </ul>
 
     <h3 class="group">そのほか<small>AI・映像の作品や記事</small></h3>
     <ul class="list">
-      <li><div class="thumb wide" data-t="SPEEDHUNTER"><img src="images/speedhunter.jpg" alt="" loading="lazy" onerror="this.remove()"></div><time>2026.12</time><b>SPEEDHUNTER</b>（国際AIクリエイターアワード2026）<a class="official" href="https://aicu.ai/award/2026/gallery/?w=26S5" target="_blank" rel="noopener">公式サイト</a>
+      <li><time>2026.12</time><b>SPEEDHUNTER</b>（国際AIクリエイターアワード2026）<a class="official" href="https://aicu.ai/award/2026/gallery/?w=26S5" target="_blank" rel="noopener">公式サイト</a>
         <span class="note">アニメ業界で約30年のフランス人クリエイター、Yves Dalbiezさんの作品。プロの仕事の質に引き込まれました。<a class="official" href="https://forest.watch.impress.co.jp/docs/serial/aistream/2162078.html" target="_blank" rel="noopener">紹介記事</a></span></li>
       <!-- 新しい項目は、上の li を1つコピーして追加 -->
     </ul>
@@ -246,6 +279,30 @@
     box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + YT_ID +
       '" title="MV「蒼の残響」" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
   }
+</script>
+
+<script>
+  // 動き：スクロールで淡く現れる／いまのセクションをナビで強調
+  (function(){
+    document.documentElement.classList.add('js');
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasIO='IntersectionObserver' in window;
+    var items=document.querySelectorAll('main section > h2, .card, .timeline li, .works-grid li, ul.list li, .resonance');
+    items.forEach(function(e){e.classList.add('reveal')});
+    if(!hasIO||reduce){items.forEach(function(e){e.classList.add('in')});}
+    else{
+      var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+      items.forEach(function(e){io.observe(e)});
+    }
+    if(hasIO){
+      var links={}; document.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+      var so=new IntersectionObserver(function(es){es.forEach(function(x){
+        if(x.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove('active')});
+          var a=links[x.target.id]; if(a) a.classList.add('active');}
+      })},{rootMargin:'-40% 0px -55% 0px'});
+      document.querySelectorAll('main section[id]').forEach(function(sec){so.observe(sec)});
+    }
+  })();
 </script>
 
 <footer>
