@@ -46,6 +46,10 @@
   .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
   .btn.ghost:hover{background:var(--blue);color:#fff}
 
+  .scroll-cue{display:block;margin-top:14px;color:var(--gray);font-size:13px;letter-spacing:.2em;text-decoration:none}
+  .scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px 0 0 6px;background:var(--coral);transform-origin:top;animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
   /* ========== 3. セクション共通 ========== */
   section{padding:38px 0;border-top:1px solid var(--line)}
   h2{font-size:24px;margin:0 0 6px;color:var(--blue)}
@@ -85,13 +89,6 @@
   .timeline b{display:block;color:var(--blue)}
   .timeline span{color:var(--gray);font-size:15px}
 
-  /* ========== 6. 取り組み（MV動画） ========== */
-  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
-    background:#1F2A37;box-shadow:0 8px 24px rgba(31,42,55,.18);margin:0 0 20px}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .video .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:#fff;font-weight:700;letter-spacing:.1em}
-  .video-note{margin:0 0 22px;color:var(--gray);font-size:15px}
 
   /* ========== 7. 好きなもの（作品カード） ========== */
   .works-grid{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;padding:0;margin:0}
@@ -122,7 +119,7 @@
   .resonance .s{font-family:inherit;font-size:11px;fill:var(--gray)}
   .ripple{transform-origin:210px 120px;animation:rip 3s ease-out infinite}
   @keyframes rip{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
-  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.works-grid li:hover{transform:none}.ripple{animation:none}}
+  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.works-grid li:hover{transform:none}.ripple,.scroll-cue::after{animation:none}}
 </style>
 </head>
 <body>
@@ -154,6 +151,7 @@
       <p class="lead">EC・マーケティングの経験、AIを使った制作と研究、そして共感を軸にした関心（アニメ・ライトノベルなどの物語）をまとめています。経歴、取り組み、これからのこと、好きな作品の順に、更新しながら育てていきます。</p>
       <a class="btn" href="https://github.com/maoyincong1-cloud">GitHub</a>
       <a class="btn ghost" href="#works">取り組みを見る</a>
+      <a class="scroll-cue" href="#about">スクロールして、物語へ</a>
     </div>
   </div>
 </header>
@@ -168,8 +166,8 @@
   </section>
 
   <section id="career">
-    <h2>経歴</h2>
-    <p class="sub">中国でのEC・マーケティング実務 約5年。現在は日本の大学院で学んでいます。</p>
+    <h2>歩いてきた道</h2>
+    <p class="sub">約5年のEC・マーケティング実務を経て、いまは日本の大学院へ。道のりを、順にたどってみてください。</p>
     <ul class="timeline">
       <li><b>2016–2020　NingBo University OF Finance & Economics</b><span>国際経済貿易学部 マーケティング専攻（越境EC方向）。マーケティングとECの基礎を学びました。</span></li>
       <li><b>2019–2020　越境ECの運営（大学最終学年の企業インターン）</b><span>商品選定、訴求ポイントの整理、商品画像・詳細ページの制作、新商品のプロモーションを担当。</span></li>
@@ -181,12 +179,9 @@
 
   <section id="works">
     <h2>取り組み</h2>
-    <p class="sub">制作と研究。新しいものができたら、ここに追加していきます。</p>
-    <h3 class="group">MV「蒼の残響」<small>AIで制作したミュージックビデオ</small></h3>
-    <div class="video" id="mv"><div class="soon">公開準備中</div></div>
-    <p class="video-note">物語、映像、音楽の流れと、感情の移り変わりを大切にしました。</p>
+    <p class="sub">つくって、試して、また考えた記録です。気になるところから、どうぞ。</p>
     <div class="cards c2">
-      <div class="card"><span class="tag">制作</span><h3>MV「蒼の残響」</h3><p>上の動画です。AIで映像と音楽を組み立て、一つの物語として仕上げました。</p></div>
+      <div class="card"><span class="tag">制作</span><h3><a href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">MV「蒼の残響」</a></h3><p>AIで映像と音楽を組み立て、一つの物語として仕上げました。物語、映像、音楽の流れと、感情の移り変わりを大切にしています。</p><a class="official" href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">YouTubeで見る ↗</a></div>
       <div class="card"><span class="tag">研究</span><h3>市場の反応からコンテンツを設計する</h3><p>「同じ情報から、なぜ異なる改善案が生まれるのか？」を問いに、ECの現場での判断のしかたを探っています。</p></div>
       <div class="card"><span class="tag">学び</span><h3>AI時代の制作</h3><p>画像・映像・Webなど、AIを使ってつくり、試し、改善する過程を記録しています。このサイトもその一つです。</p></div>
       <!-- 新しい取り組みは、上の card を1つコピーして追加 -->
@@ -194,7 +189,7 @@
   </section>
 
   <section id="interest">
-    <h2>関心・価値観</h2>
+    <h2>響き合うもの</h2>
     <div class="resonance">
       <p class="quote">「理想と現実の共鳴」を探しています。<small>作品の中の理想と現実を見分け、現実の暮らしの中に、理想と重なる部分を見つけたい。</small></p>
       <svg viewBox="0 0 420 240" role="img" aria-label="左の円「理想（作品の世界）」と右の円「現実（暮らし・仕事）」が重なり、重なった部分が「共鳴」であることを示す図">
@@ -217,8 +212,8 @@
   </section>
 
   <section id="next">
-    <h2>これから</h2>
-    <p class="sub">いま考えていること。変わったら更新します。</p>
+    <h2>これから描くもの</h2>
+    <p class="sub">いま考えていること。変わったら、また書き足します。</p>
     <ul class="list">
       <li><b>「見る」作品から、「生きる」作品へ。</b><span class="note">主人公の視点で体験する、自分自身の物語をAIと一緒に紡ぐ。そんな体験をつくってみたい。逃げ込む世界ではなく、現実と響き合う世界を目指します。</span></li>
       <li><b>AIを使う力を磨く</b><span class="note">特別な経歴がなくても、価値観を形にして人に届けられるように。</span></li>
@@ -227,16 +222,16 @@
   </section>
 
   <section id="favorites">
-    <h2>好きなもの・気になるもの</h2>
-    <p class="sub">出会った作品や記事を、ひとことと一緒に残していきます。</p>
+    <h2>心を動かされた物語</h2>
+    <p class="sub">出会った作品や記事を、ひとことと一緒に残しています。ゆっくり見ていってください。</p>
 
     <h3 class="group">ライトノベル原作のアニメ<small>これまでに観た人気作の一部です</small></h3>
     <ul class="works-grid">
-      <li><b>銀河英雄伝説 Die Neue These</b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span></li>
+      <li><b>銀河英雄伝説 </b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span></li>
       <li><b>ソードアート・オンライン</b><a class="official" href="https://www.swordart-online.net/" target="_blank" rel="noopener">公式サイト</a><span>仮想世界と現実の境目を考えるきっかけになった作品。</span></li>
       <li><b>Re:ゼロから始める異世界生活</b><a class="official" href="http://re-zero-anime.jp/tv/" target="_blank" rel="noopener">公式サイト</a><span>くり返しの中で、人が支えられ、変わっていく物語。</span></li>
       <li><b>無職転生 ～異世界行ったら本気だす～</b><a class="official" href="https://mushokutensei.jp/" target="_blank" rel="noopener">公式サイト</a><span>やり直しと成長、人との関係の描きかたが丁寧。</span></li>
-      <li><b>青春ブタ野郎はバニーガール先輩の夢を見ない（青春ブタ野郎シリーズ）</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span></li>
+      <li><b>青春ブタ野郎シリーズ</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span></li>
       <li><b>ようこそ実力至上主義の教室へ</b><a class="official" href="http://you-zitsu.com/" target="_blank" rel="noopener">公式サイト</a><span>人の駆け引きと、評価のしくみを考えさせられる。</span></li>
       <!-- 作品を足すときは li を1つコピー -->
     </ul>
@@ -270,16 +265,6 @@
   </section>
 
 </main>
-
-<script>
-  // MV「蒼の残響」の YouTube 動画ID（URL の v= のあとの文字列、または youtu.be/ のあと）を入れると表示されます
-  var YT_ID = "lh3MhFbIG28";
-  if (YT_ID) {
-    var box = document.getElementById("mv");
-    box.innerHTML = '<iframe src="https://www.youtube.com/embed/' + YT_ID +
-      '" title="MV「蒼の残響」" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-  }
-</script>
 
 <script>
   // 動き：スクロールで淡く現れる／いまのセクションをナビで強調
