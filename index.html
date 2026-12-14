@@ -6,7 +6,7 @@
 <title>モウ | Portfolio</title>
 <meta name="description" content="モウのポートフォリオ。作品の世界で得た共感を、現実に持ち帰る。EC運営・マーケティングの経験と、AIによる制作・研究の記録。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
 <style>
   /* ========== 0. 変数・基本 ========== */
   :root{
@@ -16,7 +16,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:64px}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px}
+    font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px;line-break:strict;word-break:auto-phrase}
   a{color:var(--blue)}
   .wrap{max-width:900px;margin:0 auto;padding:0 20px}
 
@@ -46,12 +46,10 @@
   .btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
   .btn.ghost:hover{background:var(--blue);color:#fff}
 
-  .scroll-cue{display:block;margin-top:14px;color:var(--gray);font-size:13px;letter-spacing:.2em;text-decoration:none}
-  .scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px 0 0 6px;background:var(--coral);transform-origin:top;animation:cue 2s ease-in-out infinite}
-  @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
   /* ========== 3. セクション共通 ========== */
-  section{padding:38px 0;border-top:1px solid var(--line)}
+  section{position:relative;padding:38px 0}
+  section::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7' fill='none' stroke='%23DDD6CC' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x}
   h2{font-size:24px;margin:0 0 6px;color:var(--blue)}
   h2::before{content:"";display:inline-block;width:6px;height:1em;background:var(--coral);
     margin-right:10px;vertical-align:-.12em;border-radius:3px}
@@ -119,7 +117,66 @@
   .resonance .s{font-family:inherit;font-size:11px;fill:var(--gray)}
   .ripple{transform-origin:210px 120px;animation:rip 3s ease-out infinite}
   @keyframes rip{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
-  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.works-grid li:hover{transform:none}.ripple,.scroll-cue::after{animation:none}}
+  @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.works-grid li:hover{transform:none}.ripple{animation:none}}
+
+  /* ========== 10. イラスト（SVG） ========== */
+  .hero{position:relative;overflow:hidden}
+  .hero-deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .hero-grid{position:relative;z-index:1}
+  .ico{display:block;width:40px;height:40px;padding:8px;margin:0 0 10px;border-radius:12px;background:var(--pale);color:var(--coral)}
+  .card:nth-child(even) .ico{color:var(--blue);background:#E9EFF6}
+  .timeline .tl-ico{position:absolute;left:-31px;top:0;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--coral);color:var(--coral);display:flex;align-items:center;justify-content:center}
+  .timeline .tl-ico svg{width:14px;height:14px}
+  .timeline li::before{display:none}
+  .band{display:block;width:100%;height:72px;border-radius:12px;margin:0 0 12px}
+  .gear{transform-box:fill-box;transform-origin:center;animation:spin linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pt{opacity:0;animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+  .pt.r{animation-name:pr}.pt.l{animation-name:pl}
+  @keyframes pr{0%{transform:translateX(0);opacity:0}15%{opacity:.8}85%{opacity:.8}100%{transform:translateX(100px);opacity:0}}
+  @keyframes pl{0%{transform:translateX(0);opacity:0}15%{opacity:.8}85%{opacity:.8}100%{transform:translateX(-100px);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.gear,.pt{animation:none}.pt{opacity:.5}}
+
+  /* ========== 11. キーワード・現実では・経歴バー ========== */
+  .kw{margin:0 0 6px}
+  .kw li{border:0;font-weight:700;color:var(--blue);background:#E9EFF6}
+  .kw li:nth-child(even){color:var(--coral);background:var(--pale)}
+  .real{color:var(--ink);border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}
+  .works-grid .real{font-size:13px}
+  .real::before{content:"現実では　";color:var(--coral);font-weight:700}
+  .career-bar{margin:6px 0 30px}
+  .cb-top{position:relative;height:22px}
+  .cb-brace{position:absolute;left:33.33%;width:41.67%;text-align:center;font-size:12px;font-weight:700;color:var(--coral);border-top:2px solid var(--coral);padding-top:1px}
+  .cb-segs{position:relative;display:flex;height:34px;gap:2px}
+  .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;border-radius:6px}
+  .seg.s1{background:#8FA8C4}.seg.s2{background:var(--coral)}.seg.s3{background:var(--blue)}
+  .seg.s4{background:linear-gradient(90deg,var(--coral),var(--blue))}
+  .seg.s5{background:#F0C9BC;color:var(--ink);font-size:11px}
+  .cb-now{position:absolute;top:-17px;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink)}
+  .cb-now::after{content:"▼";display:block;text-align:center;font-size:9px;line-height:1;color:var(--coral)}
+  .cb-axis{position:relative;height:20px;margin-top:4px}
+  .cb-axis span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--gray)}
+  .cb-axis span:first-child{transform:none}.cb-axis span:last-child{transform:translateX(-100%)}
+  .js .career-bar .seg{transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+  .js .career-bar.in .seg{transform:none}
+  .js .career-bar.in .seg:nth-child(2){transition-delay:.15s}.js .career-bar.in .seg:nth-child(3){transition-delay:.3s}
+  .js .career-bar.in .seg:nth-child(4){transition-delay:.45s}.js .career-bar.in .seg:nth-child(5){transition-delay:.6s}
+  @media(prefers-reduced-motion:reduce){.js .career-bar .seg{transform:none;transition:none}}
+
+  /* ========== 12. 研究フロー図 ========== */
+  .flow-fig{display:block;width:100%;height:auto;margin-top:12px}
+  .fl-t{font-family:inherit;font-weight:900;font-size:13px}
+  .fl-c{font-family:inherit;font-size:10px;fill:var(--gray)}
+  .flow{stroke-dasharray:5 5;animation:dash 1.4s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-10}}
+  @media(prefers-reduced-motion:reduce){.flow{animation:none}}
+
+  /* ========== 13. 明朝体の見出し・英字ラベル ========== */
+  h1,h2,.tagline,.quote{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+  h2{font-weight:900;letter-spacing:.04em}
+  .tagline{font-weight:900}
+  .quote{font-weight:600}
+  .en{margin:0 0 2px;color:var(--coral);font-size:12px;font-weight:700;letter-spacing:.24em;line-height:1.6}
 </style>
 </head>
 <body>
@@ -139,6 +196,17 @@
 </nav>
 
 <header class="hero" id="top">
+  <svg class="hero-deco" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#274C77" stop-opacity=".10"/><stop offset=".6" stop-color="#E07A5F" stop-opacity=".14"/><stop offset="1" stop-color="#FAF7F2" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="900" height="520" fill="url(#dusk)"/>
+    <circle cx="690" cy="170" r="84" fill="#E07A5F" fill-opacity=".20"/>
+    <circle cx="690" cy="170" r="130" fill="none" stroke="#E07A5F" stroke-opacity=".25"/>
+    <circle cx="690" cy="170" r="180" fill="none" stroke="#274C77" stroke-opacity=".14"/>
+    <path d="M0 400 C150 350 260 440 420 395 S700 350 900 405 V520 H0Z" fill="#274C77" fill-opacity=".08"/>
+    <path d="M0 450 C180 410 300 480 470 440 S740 410 900 455 V520 H0Z" fill="#E07A5F" fill-opacity=".10"/>
+  </svg>
   <div class="wrap hero-grid">
     <img class="portrait" src="自己紹介用の画像.jpeg" alt="モウの自己紹介画像（AIで生成）：紺のカーディガンにメガネ、夕暮れの窓辺で本を手にした男性" width="330">
     <div>
@@ -151,7 +219,6 @@
       <p class="lead">EC・マーケティングの経験、AIを使った制作と研究、そして共感を軸にした関心（アニメ・ライトノベルなどの物語）をまとめています。経歴、取り組み、これからのこと、好きな作品の順に、更新しながら育てていきます。</p>
       <a class="btn" href="https://github.com/maoyincong1-cloud">GitHub</a>
       <a class="btn ghost" href="#works">取り組みを見る</a>
-      <a class="scroll-cue" href="#about">スクロールして、物語へ</a>
     </div>
   </div>
 </header>
@@ -159,6 +226,7 @@
 <main class="wrap">
 
   <section id="about">
+    <p class="en">ABOUT</p>
     <h2>About</h2>
     <p class="sub">はじめまして、モウです。現在、デジタルハリウッド大学大学院に在学している留学生です。</p>
     <p>具体的な事例と実体験から学ぶのが得意で、複雑な問題は段階に分けて、仮説を立て、試し、改善を重ねて進めます。商品の価値と使う人のニーズを大切にし、「伝わること」「共感されること」を軸に、コンテンツや企画を考えています。</p>
@@ -166,36 +234,57 @@
   </section>
 
   <section id="career">
+    <p class="en">CAREER</p>
     <h2>歩いてきた道</h2>
     <p class="sub">約5年のEC・マーケティング実務を経て、いまは日本の大学院へ。道のりを、順にたどってみてください。</p>
+    <div class="career-bar" role="img" aria-label="2016〜2020年は学び、2020〜2022年はEC運営、2022〜2025年はBtoBのデジタルマーケティング、2025〜2026年は来日して日本語学校で進学準備、2026〜2028年は大学院。EC・マーケの実務は約5年。">
+      <div class="cb-top"><span class="cb-brace">実務 約5年</span></div>
+      <div class="cb-segs">
+        <span class="seg s1" style="flex:4">学び</span>
+        <span class="seg s2" style="flex:2">EC</span>
+        <span class="seg s3" style="flex:3">マーケ</span>
+        <span class="seg s5" style="flex:1">準備</span>
+        <span class="seg s4" style="flex:2">院・AI</span>
+        <span class="cb-now" style="left:91.3%">いま</span>
+      </div>
+      <div class="cb-axis"><span style="left:0">2016</span><span style="left:33.3%">2020</span><span style="left:50%">2022</span><span style="left:75%">2025</span><span style="left:100%">2028</span></div>
+    </div>
     <ul class="timeline">
-      <li><b>2016–2020　NingBo University OF Finance & Economics</b><span>国際経済貿易学部 マーケティング専攻（越境EC方向）。マーケティングとECの基礎を学びました。</span></li>
-      <li><b>2019–2020　越境ECの運営（大学最終学年の企業インターン）</b><span>商品選定、訴求ポイントの整理、商品画像・詳細ページの制作、新商品のプロモーションを担当。</span></li>
-      <li><b>2020–2022　ECストアの運営</b><span>カスタマーサポートから運営責任者へ。商品企画、ページ改善、販促、売上分析、アフター改善まで一貫して担当。レビューや検索キーワードから潜在需要を見つけ、主力商品につなげた経験があります。</span></li>
-      <li><b>2022–2025　BtoBのデジタルマーケティング</b><span>Webサイトのコンテンツ、SEO、SNS、動画など、海外向けの集客を担当。</span></li>
-      <li><b>2026–2028　デジタルハリウッド大学大学院（デジタルコンテンツデザイン）</b><span>EC・コンテンツ設計の研究と、AIを使った制作に取り組み中。2028年3月修了予定。平日夜・週末の授業で、仕事で得た視点を研究に結びつけています。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></i><b>2016–2020　NingBo University OF Finance & Economics</b><span>国際経済貿易学部 マーケティング専攻（越境EC方向）。マーケティングとECの基礎を学びました。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></i><b>2019–2020　越境ECの運営（大学最終学年の企業インターン）</b><span>商品選定、訴求ポイントの整理、商品画像・詳細ページの制作、新商品のプロモーションを担当。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M3 9l1.5-5h15L21 9"/><path d="M5 12v8h14v-8M10 20v-4h4v4"/></svg></i><b>2020–2022　ECストアの運営</b><span>カスタマーサポートから運営責任者へ。商品企画、ページ改善、販促、売上分析、アフター改善まで一貫して担当。レビューや検索キーワードから潜在需要を見つけ、主力商品につなげた経験があります。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></i><b>2022–2025　BtoBのデジタルマーケティング</b><span>Webサイトのコンテンツ、SEO、SNS、動画など、海外向けの集客を担当。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></i><b>2025–2026　来日・日本語学校</b><span>日本に来て、日本語学校で学びながら、大学院の入学試験の準備を進めました。JLPT N1、TOEICの受験にも取り組みました。</span></li>
+      <li><i class="tl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></i><b>2026–2028　デジタルハリウッド大学大学院（デジタルコンテンツデザイン）</b><span>EC・コンテンツ設計の研究と、AIを使った制作に取り組み中。2028年3月修了予定。平日夜・週末の授業で、仕事で得た視点を研究に結びつけています。</span></li>
     </ul>
   </section>
 
   <section id="works">
+    <p class="en">WORKS</p>
     <h2>取り組み</h2>
     <p class="sub">つくって、試して、また考えた記録です。気になるところから、どうぞ。</p>
     <div class="cards c2">
-      <div class="card"><span class="tag">制作</span><h3><a href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">MV「蒼の残響」</a></h3><p>AIで映像と音楽を組み立て、一つの物語として仕上げました。物語、映像、音楽の流れと、感情の移り変わりを大切にしています。</p><a class="official" href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">YouTubeで見る ↗</a></div>
-      <div class="card"><span class="tag">研究</span><h3>市場の反応からコンテンツを設計する</h3><p>「同じ情報から、なぜ異なる改善案が生まれるのか？」を問いに、ECの現場での判断のしかたを探っています。</p></div>
-      <div class="card"><span class="tag">学び</span><h3>AI時代の制作</h3><p>画像・映像・Webなど、AIを使ってつくり、試し、改善する過程を記録しています。このサイトもその一つです。</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M8 5v14M16 5v14"/></svg><span class="tag">制作</span><h3><a href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">MV「蒼の残響」</a></h3><p>AIで映像と音楽を組み立て、一つの物語として仕上げました。物語、映像、音楽の流れと、感情の移り変わりを大切にしています。</p><a class="official" href="https://www.youtube.com/watch?v=lh3MhFbIG28" target="_blank" rel="noopener">YouTubeで見る ↗</a></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg><span class="tag">研究</span><h3>市場の反応からコンテンツを設計する</h3><p>「同じ情報から、なぜ異なる改善案が生まれるのか？」を問いに、ECの現場での判断のしかたを探っています。</p><svg class="flow-fig" viewBox="0 0 400 150" role="img" aria-label="研究の流れ：問い、仮説、試す、改善の順に進み、改善からまた問いへ戻ってくり返す図">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6B7280" stroke-width="1.6"/></marker></defs>
+        <path d="M72 40H115" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ah)"/><path d="M172 40H215" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ah)"/><path d="M272 40H315" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ah)"/><circle cx="45" cy="40" r="24" fill="#E07A5F" fill-opacity=".14" stroke="#E07A5F" stroke-width="2"/><text class="fl-t" x="45" y="45" text-anchor="middle" fill="#E07A5F">問い</text><text class="fl-c" x="45" y="82" text-anchor="middle">同じ情報から</text><circle cx="145" cy="40" r="24" fill="#274C77" fill-opacity=".14" stroke="#274C77" stroke-width="2"/><text class="fl-t" x="145" y="45" text-anchor="middle" fill="#274C77">仮説</text><text class="fl-c" x="145" y="82" text-anchor="middle">判断のしかた</text><circle cx="245" cy="40" r="24" fill="#E07A5F" fill-opacity=".14" stroke="#E07A5F" stroke-width="2"/><text class="fl-t" x="245" y="45" text-anchor="middle" fill="#E07A5F">試す</text><text class="fl-c" x="245" y="82" text-anchor="middle">現場で確かめる</text><circle cx="345" cy="40" r="24" fill="#274C77" fill-opacity=".14" stroke="#274C77" stroke-width="2"/><text class="fl-t" x="345" y="45" text-anchor="middle" fill="#274C77">改善</text><text class="fl-c" x="345" y="82" text-anchor="middle">設計に活かす</text>
+        <path class="flow" d="M345 96Q195 160 52 98" fill="none" stroke="#E07A5F" stroke-width="1.6" marker-end="url(#ah)"/>
+        <text class="fl-c" x="198" y="138" text-anchor="middle">くり返す</text>
+      </svg></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 15c0-3 2-5 6-5 0 3-2 5-6 5z"/></svg><span class="tag">学び</span><h3>AI時代の制作</h3><p>画像・映像・Webなど、AIを使ってつくり、試し、改善する過程を記録しています。このサイトもその一つです。</p></div>
       <!-- 新しい取り組みは、上の card を1つコピーして追加 -->
     </div>
   </section>
 
   <section id="interest">
+    <p class="en">VALUES</p>
     <h2>響き合うもの</h2>
     <div class="resonance">
       <p class="quote">「理想と現実の共鳴」を探しています。<small>作品の中の理想と現実を見分け、現実の暮らしの中に、理想と重なる部分を見つけたい。</small></p>
       <svg viewBox="0 0 420 240" role="img" aria-label="左の円「理想（作品の世界）」と右の円「現実（暮らし・仕事）」が重なり、重なった部分が「共鳴」であることを示す図">
         <circle cx="150" cy="120" r="88" fill="#E07A5F" fill-opacity=".16" stroke="#E07A5F" stroke-width="2"/>
         <circle cx="270" cy="120" r="88" fill="#274C77" fill-opacity=".14" stroke="#274C77" stroke-width="2"/>
-        <circle class="ripple" cx="210" cy="120" r="26" fill="none" stroke="#E07A5F" stroke-width="2"/>
+        <circle class="pt r" cx="135" cy="137" r="3.0" fill="#E07A5F" style="animation-delay:-0.8s"/><circle class="pt l" cx="262" cy="122" r="3.0" fill="#274C77" style="animation-delay:-3.5s"/><circle class="pt r" cx="158" cy="63" r="2.5" fill="#E07A5F" style="animation-delay:-1.6s"/><circle class="pt l" cx="286" cy="86" r="3.0" fill="#274C77" style="animation-delay:-2.8s"/><circle class="pt r" cx="155" cy="122" r="2.5" fill="#E07A5F" style="animation-delay:-3.8s"/><circle class="pt l" cx="291" cy="91" r="3.0" fill="#274C77" style="animation-delay:-0.9s"/><circle class="pt r" cx="153" cy="111" r="3.0" fill="#E07A5F" style="animation-delay:-0.1s"/><circle class="pt l" cx="296" cy="82" r="3.0" fill="#274C77" style="animation-delay:-0.3s"/><circle class="pt r" cx="121" cy="167" r="2.5" fill="#E07A5F" style="animation-delay:-2.8s"/><circle class="pt l" cx="276" cy="153" r="2.5" fill="#274C77" style="animation-delay:-2.4s"/><circle class="pt r" cx="156" cy="118" r="2.0" fill="#E07A5F" style="animation-delay:-5.3s"/><circle class="pt l" cx="294" cy="66" r="2.0" fill="#274C77" style="animation-delay:-3.0s"/><circle class="pt r" cx="136" cy="148" r="2.5" fill="#E07A5F" style="animation-delay:-4.7s"/><circle class="pt l" cx="281" cy="115" r="3.0" fill="#274C77" style="animation-delay:-5.0s"/><circle class="pt r" cx="156" cy="106" r="3.0" fill="#E07A5F" style="animation-delay:-3.5s"/><circle class="pt l" cx="263" cy="91" r="2.5" fill="#274C77" style="animation-delay:-4.1s"/><circle class="pt r" cx="121" cy="171" r="2.5" fill="#E07A5F" style="animation-delay:-5.9s"/><circle class="pt l" cx="290" cy="151" r="2.5" fill="#274C77" style="animation-delay:-5.8s"/><circle class="ripple" cx="210" cy="120" r="26" fill="none" stroke="#E07A5F" stroke-width="2"/>
         <text class="t" x="105" y="116" text-anchor="middle" fill="#E07A5F">理想</text>
         <text class="s" x="105" y="136" text-anchor="middle">作品の世界</text>
         <text class="t" x="315" y="116" text-anchor="middle" fill="#274C77">現実</text>
@@ -205,13 +294,16 @@
       </svg>
     </div>
     <div class="cards c3">
-      <div class="card"><h3>共感</h3><p>国や背景が違っても心が動く、人のつながり・成長・支え合い。</p></div>
-      <div class="card"><h3>ものがたり</h3><p>アニメ、ライトノベル、音楽、MV、ビジュアルデザイン、インタラクティブアート。</p></div>
-      <div class="card"><h3>現実への接続</h3><p>作品で得た見方を、仕事や暮らしの判断に持ち帰ること。</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg><h3>共感</h3><p>国や背景が違っても心が動く、人のつながり・成長・支え合い。</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><h3>ものがたり</h3><p>アニメ、ライトノベル、音楽、MV、ビジュアルデザイン、インタラクティブアート。</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18"/><path d="M4 18c0-6 4-9 8-9s8 3 8 9"/><path d="M8 18v-4M12 18v-6M16 18v-4"/></svg><h3>現実への接続</h3><p>作品で得た見方を、仕事や暮らしの判断に持ち帰ること。</p></div>
     </div>
+    <h3 class="group">キーワード<small>作品を通して、よく心が動くところ</small></h3>
+    <ul class="chips kw"><li>#共感</li><li>#やり直し</li><li>#尊厳</li><li>#世界観</li><li>#成長</li><li>#支え合い</li><li>#信念</li><li>#現実との接続</li></ul>
   </section>
 
   <section id="next">
+    <p class="en">NEXT</p>
     <h2>これから描くもの</h2>
     <p class="sub">いま考えていること。変わったら、また書き足します。</p>
     <ul class="list">
@@ -222,34 +314,37 @@
   </section>
 
   <section id="favorites">
+    <p class="en">FAVORITES</p>
     <h2>心を動かされた物語</h2>
     <p class="sub">出会った作品や記事を、ひとことと一緒に残しています。ゆっくり見ていってください。</p>
 
     <h3 class="group">ライトノベル原作のアニメ<small>これまでに観た人気作の一部です</small></h3>
     <ul class="works-grid">
-      <li><b>銀河英雄伝説 </b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span></li>
-      <li><b>ソードアート・オンライン</b><a class="official" href="https://www.swordart-online.net/" target="_blank" rel="noopener">公式サイト</a><span>仮想世界と現実の境目を考えるきっかけになった作品。</span></li>
-      <li><b>Re:ゼロから始める異世界生活</b><a class="official" href="http://re-zero-anime.jp/tv/" target="_blank" rel="noopener">公式サイト</a><span>くり返しの中で、人が支えられ、変わっていく物語。</span></li>
-      <li><b>無職転生 ～異世界行ったら本気だす～</b><a class="official" href="https://mushokutensei.jp/" target="_blank" rel="noopener">公式サイト</a><span>やり直しと成長、人との関係の描きかたが丁寧。</span></li>
-      <li><b>青春ブタ野郎シリーズ</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span></li>
-      <li><b>ようこそ実力至上主義の教室へ</b><a class="official" href="http://you-zitsu.com/" target="_blank" rel="noopener">公式サイト</a><span>人の駆け引きと、評価のしくみを考えさせられる。</span></li>
+      <li><b>銀河英雄伝説 </b><a class="official" href="https://gineiden-anime.com/" target="_blank" rel="noopener">公式サイト</a><span>壮大な歴史と、人物たちの信念のぶつかり合い。</span><span class="real">立場が違えば、正義も違う。結論の前に、相手の前提を知る。</span></li>
+      <li><b>ソードアート・オンライン</b><a class="official" href="https://www.swordart-online.net/" target="_blank" rel="noopener">公式サイト</a><span>仮想世界と現実の境目を考えるきっかけになった作品。</span><span class="real">画面の向こうにも人がいる。オンラインの関係も、ちゃんと現実。</span></li>
+      <li><b>Re:ゼロから始める異世界生活</b><a class="official" href="http://re-zero-anime.jp/tv/" target="_blank" rel="noopener">公式サイト</a><span>くり返しの中で、人が支えられ、変わっていく物語。</span><span class="real">失敗はやり直しの材料。ひとりで抱え込まず、頼っていい。</span></li>
+      <li><b>無職転生 ～異世界行ったら本気だす～</b><a class="official" href="https://mushokutensei.jp/" target="_blank" rel="noopener">公式サイト</a><span>やり直しと成長、人との関係の描きかたが丁寧。</span><span class="real">やり直しは、昨日より少し丁寧に人と向き合うこと。</span></li>
+      <li><b>青春ブタ野郎シリーズ</b><a class="official" href="https://ao-buta.com/tv/" target="_blank" rel="noopener">公式サイト</a><span>思春期の揺れる気持ちを、等身大の言葉で。</span><span class="real">言葉にしなければ、伝わらない気持ちがある。</span></li>
+      <li><b>86―エイティシックス―</b><a class="official" href="https://anime-86.com/" target="_blank" rel="noopener">公式サイト</a><span>終わりかけた世界でも、失われたはずの人間らしさや、愛のような美しいものが眩しく輝く物語。</span><span class="real">相手を数字やラベルで見ない。名前で呼ぶ。</span></li>
       <!-- 作品を足すときは li を1つコピー -->
     </ul>
 
     <h3 class="group">TYPE-MOON<small>独自の世界観をもつ、優れたシナリオの系譜</small></h3>
     <ul class="works-grid one">
-      <li><b>TYPE-MOON作品（空の境界・月姫・Fate など）</b><a class="official" href="https://typemoon.com/" target="_blank" rel="noopener">TYPE-MOON 公式サイト</a><a class="official" href="https://www.fate-go.jp/" target="_blank" rel="noopener">Fate/Grand Order 公式サイト</a><span>文章の力で築かれた独自の世界観が好きです。優れたシナリオが、アニメ、劇場版、そして FGO のようなゲームへと広がっていくところに、物語の力を感じます。</span></li>
+      <li><b>TYPE-MOON作品（空の境界・月姫・Fate など）</b><a class="official" href="https://typemoon.com/" target="_blank" rel="noopener">TYPE-MOON 公式サイト</a><a class="official" href="https://www.fate-go.jp/" target="_blank" rel="noopener">Fate/Grand Order 公式サイト</a><span>文章の力で築かれた独自の世界観が好きです。優れたシナリオが、アニメ、劇場版、そして FGO のようなゲームへと広がっていくところに、物語の力を感じます。</span><span class="real">ひとつの世界を、最後まで描き切る粘り強さ。</span></li>
     </ul>
 
     <h3 class="group">そのほか<small>AI・映像の作品や記事</small></h3>
+    <svg class="band" viewBox="0 0 600 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="80" fill="#FBEDE7"/><g class="gear" style="animation-duration:24s"><polygon points="231.9,30.9 239.6,33.1 239.6,42.9 231.9,45.1 231.9,45.1 236.8,51.5 231.1,59.3 223.5,56.6 223.5,56.6 223.8,64.6 214.5,67.7 210.0,61.0 210.0,61.0 205.5,67.7 196.2,64.6 196.5,56.6 196.5,56.6 188.9,59.3 183.2,51.5 188.1,45.1 188.1,45.1 180.4,42.9 180.4,33.1 188.1,30.9 188.1,30.9 183.2,24.5 188.9,16.7 196.5,19.4 196.5,19.4 196.2,11.4 205.5,8.3 210.0,15.0 210.0,15.0 214.5,8.3 223.8,11.4 223.5,19.4 223.5,19.4 231.1,16.7 236.8,24.5 231.9,30.9" fill="#E07A5F" fill-opacity=".55"/><circle cx="210" cy="38" r="10.3" fill="#FBEDE7"/></g><g class="gear" style="animation-duration:16s;animation-direction:reverse"><polygon points="281.9,56.3 287.6,57.9 287.6,66.1 281.9,67.7 281.9,67.7 284.7,73.0 279.0,78.7 273.7,75.9 273.7,75.9 272.1,81.6 263.9,81.6 262.3,75.9 262.3,75.9 257.0,78.7 251.3,73.0 254.1,67.7 254.1,67.7 248.4,66.1 248.4,57.9 254.1,56.3 254.1,56.3 251.3,51.0 257.0,45.3 262.3,48.1 262.3,48.1 263.9,42.4 272.1,42.4 273.7,48.1 273.7,48.1 279.0,45.3 284.7,51.0 281.9,56.3" fill="#274C77" fill-opacity=".55"/><circle cx="268" cy="62" r="6.8" fill="#FBEDE7"/></g><g class="gear" style="animation-duration:22s"><polygon points="448.8,23.2 455.6,25.3 455.6,34.7 448.8,36.8 448.8,36.8 452.6,42.8 446.6,50.0 440.0,47.3 440.0,47.3 439.1,54.4 429.8,56.0 426.5,49.7 426.5,49.7 421.3,54.5 413.1,49.8 414.7,42.9 414.7,42.9 407.6,43.2 404.4,34.3 410.0,30.0 410.0,30.0 404.4,25.7 407.6,16.8 414.7,17.1 414.7,17.1 413.1,10.2 421.3,5.5 426.5,10.3 426.5,10.3 429.8,4.0 439.1,5.6 440.0,12.7 440.0,12.7 446.6,10.0 452.6,17.2 448.8,23.2" fill="#274C77" fill-opacity=".55"/><circle cx="430" cy="30" r="9.0" fill="#FBEDE7"/></g><g class="gear" style="animation-duration:14s;animation-direction:reverse"><polygon points="491.7,54.4 496.5,56.1 496.5,63.9 491.7,65.6 491.7,65.6 493.4,70.5 487.2,75.4 482.9,72.7 482.9,72.7 480.2,77.0 472.5,75.2 471.9,70.2 471.9,70.2 466.8,70.7 463.4,63.6 467.0,60.0 467.0,60.0 463.4,56.4 466.8,49.3 471.9,49.8 471.9,49.8 472.5,44.8 480.2,43.0 482.9,47.3 482.9,47.3 487.2,44.6 493.4,49.5 491.7,54.4" fill="#E07A5F" fill-opacity=".55"/><circle cx="480" cy="60" r="5.9" fill="#FBEDE7"/></g></svg>
     <ul class="list">
       <li><time>2026.12</time><b>SPEEDHUNTER</b>（国際AIクリエイターアワード2026）<a class="official" href="https://aicu.ai/award/2026/gallery/?w=26S5" target="_blank" rel="noopener">公式サイト</a>
-        <span class="note">アニメ業界で約30年のフランス人クリエイター、Yves Dalbiezさんの作品。プロの仕事の質に引き込まれました。<a class="official" href="https://forest.watch.impress.co.jp/docs/serial/aistream/2162078.html" target="_blank" rel="noopener">紹介記事</a></span></li>
+        <span class="note">アニメ業界で約30年のフランス人クリエイター、Yves Dalbiezさんの作品。プロの仕事の質に引き込まれました。<a class="official" href="https://forest.watch.impress.co.jp/docs/serial/aistream/2162078.html" target="_blank" rel="noopener">紹介記事</a></span><span class="note real">プロの仕事の質は、細部へのこだわりに宿る。</span></li>
       <!-- 新しい項目は、上の li を1つコピーして追加 -->
     </ul>
   </section>
 
   <section id="links">
+    <p class="en">LINKS</p>
     <h2>Links</h2>
     <ul class="list">
       <li><a href="https://github.com/maoyincong1-cloud">GitHub：maoyincong1-cloud</a><span class="note">このサイトのソースもここにあります。</span></li>
@@ -257,6 +352,7 @@
   </section>
 
   <section id="news">
+    <p class="en">NEWS</p>
     <h2>更新</h2>
     <ul class="list">
       <li><time>2026.12.12</time>ポートフォリオを公開しました。</li>
@@ -272,7 +368,7 @@
     document.documentElement.classList.add('js');
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasIO='IntersectionObserver' in window;
-    var items=document.querySelectorAll('main section > h2, .card, .timeline li, .works-grid li, ul.list li, .resonance');
+    var items=document.querySelectorAll('main section > h2, main section > .en, .card, .timeline li, .works-grid li, ul.list li, .resonance, .career-bar, .kw');
     items.forEach(function(e){e.classList.add('reveal')});
     if(!hasIO||reduce){items.forEach(function(e){e.classList.add('in')});}
     else{
